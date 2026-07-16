@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos/style.css">
+    <title> Barra de navegacion </title>
+</head>
+
+<body>
+    <div id="topbar">
+        <div id="logo">Barra superior y de navegacion</div>
+        <div>
+            <div id="clock">--:--</div>
+            <div id="dateval"></div>
+        </div>
+        <button class="btn" onclick="openSettings()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            Configurar
+        </button>
+    </div>
+    <nav>
+        <a href="html_1.1.html" class="btn">Anterior</a>
+        <a href="html_testing.html" class="btn">Zona de pruebas</a>
+        <a href="html_index.html" class="btn">Indice</a>
+        <a href="html_1.3.html" class="btn">Mis estilos</a>
+        <a href="html_1.3.html" class="btn">Siguiente</a>
+    </nav>
+    <h1>Introduccion a estilos:</h1>
+    <p class="card">Se ha creado un directorio ./estilos y dentro un archivo style.css<br>
+        El archivo se puede consultar en la barra de navegacion en "mis estilos"<br>
+        Aqui se pueden consultar los estilos ya creados, para aplicar estilo a un contenedor se le asigna<br>
+        al contenedor una clase que ya tenga estilo definido. A continuacion se muestran algunos estilos predefinidos y ejemplos de uso. 
+    </p>
+</body>
+
+<script>
+    function reloj() {
+        const n=new Date();
+        document.getElementById('clock').textContent=n.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+        const days=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+        const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+        document.getElementById('dateval').textContent=`${days[n.getDay()]}, ${n.getDate()} de ${months[n.getMonth()]} ${n.getFullYear()}`;
+        const h=n.getHours();
+        document.getElementById('greeting').textContent=`${h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches'}${cfg.name?', '+cfg.name:''}.`;
+    }
+    setInterval(reloj,1000); reloj();
+</script>
+</html>

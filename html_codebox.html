@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Botón Copiar Código</title>
+    <style>
+        :root{
+            --bg: #0a0a0f;
+            --bg2: #111118;
+            --bg2t: rgb(17, 17, 24, 0.2);
+            --bg3: #1a1a24;
+            --border: rgba(255,255,255,0.07);
+            --text: #e8e8f0;
+            --textt: rgb(232, 232, 240, 0.25);
+            --dim: #666688;
+            --dim: #77778a;
+            --accent: #7c6ee0;
+            --accent2: #4ea8de;
+            --green: #00ff00;
+            --orange: #f97316;
+            --red: #e05555;
+            --yellow: #f0c040;
+        }
+        html body{
+            background-color: var(--bg);
+            width: 100%;
+        }
+        .code-container {
+            display: block;
+            background-color: var(--bg3);
+            position: absolute;
+            width: 80%;
+            padding: 15px;
+            margin: 20px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+        }
+        .code-text{
+            color: var(--green);
+            padding: 35px 0px 0px 15px;
+        }
+        .code-tittle{
+            position: absolute;
+            background-color: var(--bg2);
+            color: var(--text);
+            border-radius: 15px;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 0px 0px 0px 15px;
+            transition: 1.5s;
+        }
+        .code-tittle:hover{
+            background-color: var(--bg2t);
+            color: var(--textt);
+        }
+        .copy-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            top: 5px;
+            right: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        /*Efecto pulsacion al pulsar el boton*/
+        .copy-btn:active {
+            /* Mueve el botón 4px hacia abajo */
+            transform: translateY(4px);
+            /* Reduce o elimina la sombra para simular contacto */
+            box-shadow: 0 0 0 rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="code-container">
+        <div class="code-tittle">
+            <p>Título del cuadro de código</p>
+        </div>
+        <div class="code-text">
+        <pre id="code1">
+    .        .copy-btn 
+    .            position: absolute;
+    .            top: 5px;
+    .        .copy-btn:disabled {
+    .            background: #6c757d;
+    .        }
+        </pre>
+        </div>
+        <button class="copy-btn" onclick="copiarCodigo('code1')">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill= var(--text)><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>
+        </button>
+        </div>
+    </div>
+
+    <script>
+        function copiarCodigo(idElemento) {
+            const textoACopiar = document.getElementById(idElemento).innerText;
+            const boton = document.querySelector('.copy-btn');
+
+            // Usar la API de Clipboard
+            navigator.clipboard.writeText(textoACopiar).then(() => {
+                console.log('Texto copiado al portapapeles');
+
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+                boton.disabled = false;
+                boton.innerText = "Error";
+            });
+        }
+    </script>
+</body>
+</html>

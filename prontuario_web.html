@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prontuario Web — HTML, CSS y JS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8e8f0;
+  --dim: #6666880;
+  --dim: #77778a;
+  --accent: #7c6ee0;
+  --accent2: #4ea8de;
+  --green: #55c77a;
+  --orange: #f97316;
+  --red: #e05555;
+  --yellow: #f0c040;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; font-size: 15px; line-height: 1.6; }
+
+/* NAV */
+nav { position: sticky; top: 0; background: rgba(10,10,15,0.9); backdrop-filter: blur(20px); border-bottom: 0.5px solid var(--border); padding: 12px 32px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 100; }
+nav a { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--dim); text-decoration: none; padding: 4px 10px; border-radius: 20px; border: 0.5px solid transparent; transition: all 0.15s; }
+nav a:hover { color: var(--text); border-color: var(--border); }
+
+/* LAYOUT */
+.container { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+.subtitle { color: var(--dim); font-size: 14px; margin-bottom: 48px; }
+
+/* SECTIONS */
+.section { margin-bottom: 56px; }
+.section-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 0.5px solid var(--border); }
+
+/* CARDS */
+.card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+.card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.card p { font-size: 13px; color: var(--dim); margin-bottom: 10px; line-height: 1.6; }
+.card p:last-child { margin-bottom: 0; }
+
+/* CODE */
+pre { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; overflow-x: auto; margin: 10px 0; line-height: 1.7; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--bg3); padding: 2px 6px; border-radius: 4px; color: var(--accent2); }
+
+/* SYNTAX COLORS */
+.kw { color: #c792ea; }   /* keyword */
+.str { color: var(--green); }  /* string */
+.num { color: var(--orange); } /* number */
+.cm { color: #546e7a; font-style: italic; }   /* comment */
+.fn { color: var(--accent2); }  /* function */
+.prop { color: var(--yellow); } /* property */
+.sel { color: var(--orange); }  /* selector */
+.val { color: var(--green); }   /* value */
+.tag { color: var(--red); }     /* html tag */
+.attr { color: var(--yellow); } /* html attr */
+
+/* TAGS */
+.tag-pill { display: inline-block; font-size: 10px; font-family: 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 4px; margin-right: 4px; }
+.tag-html { background: rgba(224,85,85,0.15); color: var(--red); }
+.tag-css { background: rgba(78,168,222,0.15); color: var(--accent2); }
+.tag-js { background: rgba(240,192,64,0.15); color: var(--yellow); }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:600px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* DEMO */
+.demo { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 8px; padding: 16px; margin-top: 10px; }
+.demo-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+
+/* TIP */
+.tip { background: rgba(124,110,224,0.08); border: 0.5px solid rgba(124,110,224,0.2); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--dim); margin-top: 10px; }
+.tip strong { color: var(--accent); }
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 12px; text-align: left; border-bottom: 0.5px solid var(--border); }
+td { padding: 8px 12px; border-bottom: 0.5px solid var(--border); vertical-align: top; }
+td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent2); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#html">HTML</a>
+  <a href="#css-basico">CSS Básico</a>
+  <a href="#posicionamiento">Posicionamiento</a>
+  <a href="#flexbox">Flexbox</a>
+  <a href="#grid">Grid</a>
+  <a href="#variables">Variables</a>
+  <a href="#js-basico">JS Básico</a>
+  <a href="#dom">DOM</a>
+  <a href="#eventos">Eventos</a>
+  <a href="#async">Async/Fetch</a>
+  <a href="#trucos">Trucos</a>
+</nav>
+
+<div class="container">
+
+  <h1>Prontuario Web</h1>
+  <p class="subtitle">HTML · CSS · JavaScript — con ejemplos de tu propio dashboard</p>
+
+  <!-- ===== HTML ===== -->
+  <div class="section" id="html">
+    <div class="section-title">HTML — Estructura</div>
+
+    <div class="tip"><strong>Concepto clave:</strong> HTML define QUÉ hay en la página. CSS define CÓMO se ve. JavaScript define QUÉ HACE.</div>
+
+    <div class="card" style="margin-top:12px">
+      <h3><span class="tag-pill tag-html">HTML</span> Etiquetas básicas</h3>
+      <p>Todo en HTML son etiquetas que abren y cierran. El contenido va entre medias.</p>
+      <pre><span class="cm">&lt;!-- Esto es un comentario, no se muestra --&gt;</span>
+
+<span class="tag">&lt;div&gt;</span>        Contenedor genérico, el más usado<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;p&gt;</span>         Párrafo de texto<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;h1&gt;</span>        Título grande (h1 al h6)<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;span&gt;</span>      Texto inline, sin romper línea<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;a href="..."&gt;</span>  Enlace<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;button&gt;</span>    Botón clicable<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;input&gt;</span>     Campo de texto (no tiene cierre)
+<span class="tag">&lt;img src="..."&gt;</span>  Imagen (no tiene cierre)
+<span class="tag">&lt;section&gt;</span>   Sección semántica<span class="tag">&lt;/section&gt;</span>
+<span class="tag">&lt;nav&gt;</span>       Navegación<span class="tag">&lt;/nav&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-html">HTML</span> Atributos importantes</h3>
+      <p>Los atributos van dentro de la etiqueta de apertura y añaden información o comportamiento.</p>
+      <pre><span class="cm">&lt;!-- id: identificador único, para JS y CSS --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"mi-div"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- class: puede repetirse, para CSS --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"card active"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- onclick: ejecuta JS al hacer clic --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="str">"doSearch()"</span><span class="tag">&gt;</span>Buscar<span class="tag">&lt;/button&gt;</span>
+
+<span class="cm">&lt;!-- target="_blank": abre en nueva pestaña --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"https://..."</span> <span class="attr">target</span>=<span class="str">"_blank"</span><span class="tag">&gt;</span>Enlace<span class="tag">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- placeholder: texto de ayuda en inputs --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">placeholder</span>=<span class="str">"Buscar..."</span><span class="tag">&gt;</span></pre>
+      <div class="tip"><strong>id vs class:</strong> usa <code>id</code> cuando hay UN solo elemento (el topbar, el reloj). Usa <code>class</code> cuando hay VARIOS del mismo tipo (las cards, los botones).</div>
+    </div>
+  </div>
+
+  <!-- ===== CSS BÁSICO ===== -->
+  <div class="section" id="css-basico">
+    <div class="section-title">CSS — Aspecto visual</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> Selectores</h3>
+      <p>Los selectores dicen a QUÉ elementos afecta una regla CSS.</p>
+      <pre><span class="cm">/* Por etiqueta — afecta a TODOS los div */</span>
+<span class="sel">div</span> { <span class="prop">color</span>: <span class="val">white</span>; }
+
+<span class="cm">/* Por clase — afecta a todos los .card */</span>
+<span class="sel">.card</span> { <span class="prop">background</span>: <span class="val">#111</span>; }
+
+<span class="cm">/* Por id — afecta solo a #topbar */</span>
+<span class="sel">#topbar</span> { <span class="prop">position</span>: <span class="val">fixed</span>; }
+
+<span class="cm">/* Combinados — p dentro de .card */</span>
+<span class="sel">.card p</span> { <span class="prop">font-size</span>: <span class="val">13px</span>; }
+
+<span class="cm">/* Hover — cuando pasas el ratón */</span>
+<span class="sel">.btn:hover</span> { <span class="prop">opacity</span>: <span class="val">0.8</span>; }</pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> Propiedades más usadas</h3>
+      <table>
+        <tr><th>Propiedad</th><th>Qué hace</th><th>Ejemplo</th></tr>
+        <tr><td>color</td><td>Color del texto</td><td><code>color: #fff</code></td></tr>
+        <tr><td>background</td><td>Fondo del elemento</td><td><code>background: #111</code></td></tr>
+        <tr><td>font-size</td><td>Tamaño del texto</td><td><code>font-size: 14px</code></td></tr>
+        <tr><td>font-weight</td><td>Grosor del texto</td><td><code>font-weight: 500</code></td></tr>
+        <tr><td>padding</td><td>Espacio interior</td><td><code>padding: 12px 16px</code></td></tr>
+        <tr><td>margin</td><td>Espacio exterior</td><td><code>margin: 0 auto</code></td></tr>
+        <tr><td>border</td><td>Borde</td><td><code>border: 1px solid #333</code></td></tr>
+        <tr><td>border-radius</td><td>Esquinas redondeadas</td><td><code>border-radius: 12px</code></td></tr>
+        <tr><td>width / height</td><td>Ancho / alto</td><td><code>width: 100%</code></td></tr>
+        <tr><td>opacity</td><td>Transparencia 0-1</td><td><code>opacity: 0.5</code></td></tr>
+        <tr><td>cursor</td><td>Cursor del ratón</td><td><code>cursor: pointer</code></td></tr>
+        <tr><td>transition</td><td>Animación suave</td><td><code>transition: all 0.2s</code></td></tr>
+        <tr><td>overflow</td><td>Qué pasa si el contenido sobresale</td><td><code>overflow: hidden</code></td></tr>
+        <tr><td>z-index</td><td>Orden de apilamiento</td><td><code>z-index: 10</code></td></tr>
+        <tr><td>pointer-events</td><td>Si el ratón interactúa</td><td><code>pointer-events: none</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> El modelo de caja</h3>
+      <p>Cada elemento HTML es una caja. De dentro a fuera:</p>
+      <pre><span class="sel">.elemento</span> {
+  <span class="prop">padding</span>: <span class="val">16px</span>;   <span class="cm">/* espacio entre contenido y borde */</span>
+  <span class="prop">border</span>: <span class="val">1px solid #333</span>;  <span class="cm">/* el borde */</span>
+  <span class="prop">margin</span>: <span class="val">8px</span>;    <span class="cm">/* espacio fuera del borde */</span>
+}</pre>
+      <div class="tip"><strong>Truco:</strong> <code>padding: 12px 16px</code> significa 12px arriba/abajo y 16px izquierda/derecha. Con 4 valores: arriba, derecha, abajo, izquierda (sentido horario).</div>
+    </div>
+  </div>
+
+  <!-- ===== POSICIONAMIENTO ===== -->
+  <div class="section" id="posicionamiento">
+    <div class="section-title">CSS — Posicionamiento</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> position</h3>
+      <p>Controla cómo se coloca un elemento en la página. Lo más importante que aprendiste en este proyecto.</p>
+      <table>
+        <tr><th>Valor</th><th>Comportamiento</th><th>Usado en tu dashboard</th></tr>
+        <tr><td>static</td><td>Por defecto. Flujo normal del documento.</td><td>La mayoría de elementos</td></tr>
+        <tr><td>relative</td><td>Se mueve respecto a donde estaría normalmente. Sirve de referencia para hijos absolute.</td><td>#hero</td></tr>
+        <tr><td>absolute</td><td>Se posiciona respecto al padre más cercano con position != static.</td><td>#center, #bottom-left</td></tr>
+        <tr><td>fixed</td><td>Se posiciona respecto a la ventana. No se mueve con el scroll.</td><td>#topbar, #wallpaper</td></tr>
+        <tr><td>sticky</td><td>Flujo normal hasta que llegas al límite, entonces se queda fijo.</td><td>Esta nav de arriba</td></tr>
+      </table>
+      <pre style="margin-top:12px"><span class="cm">/* Con absolute/fixed usas estas propiedades para ubicarlo */</span>
+<span class="sel">#topbar</span> {
+  <span class="prop">position</span>: <span class="val">fixed</span>;
+  <span class="prop">top</span>: <span class="val">0</span>;       <span class="cm">/* pegado arriba */</span>
+  <span class="prop">left</span>: <span class="val">0</span>;      <span class="cm">/* pegado a la izquierda */</span>
+  <span class="prop">right</span>: <span class="val">0</span>;     <span class="cm">/* se estira hasta la derecha */</span>
+}
+
+<span class="cm">/* Centrar horizontalmente con absolute */</span>
+<span class="sel">#center</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">left</span>: <span class="val">50%</span>;
+  <span class="prop">transform</span>: <span class="val">translateX(-50%)</span>; <span class="cm">/* truco clásico de centrado */</span>
+}</pre>
+    </div>
+  </div>
+
+  <!-- ===== FLEXBOX ===== -->
+  <div class="section" id="flexbox">
+    <div class="section-title">CSS — Flexbox</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> Flexbox — alinear elementos en fila o columna</h3>
+      <p>El sistema más usado para alinear elementos. Se aplica al contenedor padre.</p>
+      <pre><span class="sel">.contenedor</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;                    <span class="cm">/* activa flexbox */</span>
+  <span class="prop">flex-direction</span>: <span class="val">row</span>;            <span class="cm">/* fila (por defecto) o column */</span>
+  <span class="prop">align-items</span>: <span class="val">center</span>;           <span class="cm">/* alinea en el eje secundario */</span>
+  <span class="prop">justify-content</span>: <span class="val">space-between</span>; <span class="cm">/* distribuye en el eje principal */</span>
+  <span class="prop">gap</span>: <span class="val">12px</span>;                      <span class="cm">/* espacio entre elementos */</span>
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;               <span class="cm">/* permite que pasen a la siguiente línea */</span>
+}</pre>
+      <table style="margin-top:10px">
+        <tr><th>justify-content</th><th>Qué hace</th></tr>
+        <tr><td>flex-start</td><td>Todo pegado al inicio</td></tr>
+        <tr><td>flex-end</td><td>Todo pegado al final</td></tr>
+        <tr><td>center</td><td>Todo centrado</td></tr>
+        <tr><td>space-between</td><td>Primero y último en los extremos, resto distribuido</td></tr>
+        <tr><td>space-around</td><td>Espacio igual alrededor de cada elemento</td></tr>
+      </table>
+      <div class="tip"><strong>En tu dashboard:</strong> el <code>#topbar</code> usa <code>justify-content: space-between</code> para poner el reloj a la izquierda y los botones a la derecha.</div>
+    </div>
+  </div>
+
+  <!-- ===== GRID ===== -->
+  <div class="section" id="grid">
+    <div class="section-title">CSS — Grid</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> Grid — layouts en filas y columnas</h3>
+      <p>Ideal para layouts más complejos, como el grid de noticias y RSS.</p>
+      <pre><span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+
+  <span class="cm">/* 2 columnas iguales */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">1fr 1fr</span>;
+
+  <span class="cm">/* columnas automáticas de mínimo 280px */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(280px, 1fr))</span>;
+
+  <span class="cm">/* 1 columna (apilado vertical) */</span>
+  <span class="prop">grid-template-columns</span>: <span class="val">1fr</span>;
+
+  <span class="prop">gap</span>: <span class="val">16px</span>; <span class="cm">/* espacio entre celdas */</span>
+}
+
+<span class="cm">/* Un elemento que ocupa todas las columnas */</span>
+<span class="sel">.full-width</span> {
+  <span class="prop">grid-column</span>: <span class="val">1 / -1</span>;
+}</pre>
+      <div class="tip"><strong>Flexbox vs Grid:</strong> usa <code>flex</code> para alinear elementos en UNA dirección (una fila de botones, una columna de items). Usa <code>grid</code> para layouts en DOS dimensiones (filas Y columnas a la vez).</div>
+    </div>
+  </div>
+
+  <!-- ===== VARIABLES ===== -->
+  <div class="section" id="variables">
+    <div class="section-title">CSS — Variables</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-css">CSS</span> Custom Properties (variables CSS)</h3>
+      <p>Permiten definir valores una vez y reutilizarlos en todo el CSS. Si cambias el valor en un sitio, cambia en todos.</p>
+      <pre><span class="cm">/* Se definen en :root para que sean globales */</span>
+<span class="sel">:root</span> {
+  <span class="prop">--accent</span>: <span class="val">#7c6ee0</span>;
+  <span class="prop">--bg</span>: <span class="val">#0a0a12</span>;
+  <span class="prop">--text</span>: <span class="val">#f0f0f8</span>;
+  <span class="prop">--blur</span>: <span class="val">blur(20px) saturate(180%)</span>;
+}
+
+<span class="cm">/* Se usan con var() */</span>
+<span class="sel">.card</span> {
+  <span class="prop">background</span>: <span class="val">var(--bg)</span>;
+  <span class="prop">color</span>: <span class="val">var(--text)</span>;
+  <span class="prop">border-color</span>: <span class="val">var(--accent)</span>;
+}</pre>
+      <div class="tip"><strong>En tu dashboard</strong> tienes todas las variables definidas en <code>:root</code> al principio del CSS. Si quieres cambiar el color de acento de todo el dashboard, solo cambias <code>--accent</code> en un sitio.</div>
+    </div>
+  </div>
+
+  <!-- ===== JS BÁSICO ===== -->
+  <div class="section" id="js-basico">
+    <div class="section-title">JavaScript — Lógica</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Variables y tipos</h3>
+      <pre><span class="cm">// let — variable que puede cambiar</span>
+<span class="kw">let</span> nombre = <span class="str">"Carlos"</span>;
+<span class="kw">let</span> contador = <span class="num">0</span>;
+<span class="kw">let</span> activo = <span class="kw">true</span>;
+
+<span class="cm">// const — valor que no cambia (pero sus propiedades sí)</span>
+<span class="kw">const</span> API_KEY = <span class="str">"abc123"</span>;
+<span class="kw">const</span> canales = [<span class="str">"DlG"</span>, <span class="str">"P.I."</span>]; <span class="cm">// array</span>
+<span class="kw">const</span> config = { tema: <span class="str">"oscuro"</span>, idioma: <span class="str">"es"</span> }; <span class="cm">// objeto</span>
+
+<span class="cm">// Acceder a propiedades de un objeto</span>
+config.tema       <span class="cm">// "oscuro"</span>
+config[<span class="str">"idioma"</span>]  <span class="cm">// "es"</span>
+
+<span class="cm">// Acceder a elementos de un array</span>
+canales[<span class="num">0</span>]  <span class="cm">// "DlG"</span>
+canales[<span class="num">1</span>]  <span class="cm">// "P.I."</span></pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Funciones</h3>
+      <pre><span class="cm">// Función clásica</span>
+<span class="kw">function</span> <span class="fn">saludar</span>(nombre) {
+  <span class="kw">return</span> <span class="str">"Hola, "</span> + nombre;
+}
+
+<span class="cm">// Arrow function (más moderna, más corta)</span>
+<span class="kw">const</span> <span class="fn">saludar</span> = (nombre) => <span class="str">"Hola, "</span> + nombre;
+
+<span class="cm">// Con varias líneas</span>
+<span class="kw">const</span> <span class="fn">calcular</span> = (a, b) => {
+  <span class="kw">const</span> suma = a + b;
+  <span class="kw">return</span> suma;
+}
+
+<span class="cm">// Llamar a una función</span>
+<span class="fn">saludar</span>(<span class="str">"Carlos"</span>);  <span class="cm">// devuelve "Hola, Carlos"</span></pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Arrays — las operaciones más útiles</h3>
+      <pre><span class="kw">const</span> videos = [
+  { titulo: <span class="str">"Video 1"</span>, visto: <span class="kw">false</span> },
+  { titulo: <span class="str">"Video 2"</span>, visto: <span class="kw">true</span> },
+  { titulo: <span class="str">"Video 3"</span>, visto: <span class="kw">false</span> }
+];
+
+<span class="cm">// filter — devuelve los que cumplen la condición</span>
+<span class="kw">const</span> noVistos = videos.<span class="fn">filter</span>(v => !v.visto);
+<span class="cm">// → [{titulo:"Video 1"...}, {titulo:"Video 3"...}]</span>
+
+<span class="cm">// map — transforma cada elemento</span>
+<span class="kw">const</span> titulos = videos.<span class="fn">map</span>(v => v.titulo);
+<span class="cm">// → ["Video 1", "Video 2", "Video 3"]</span>
+
+<span class="cm">// find — devuelve el primero que cumple la condición</span>
+<span class="kw">const</span> visto = videos.<span class="fn">find</span>(v => v.visto === <span class="kw">true</span>);
+<span class="cm">// → {titulo:"Video 2", visto:true}</span>
+
+<span class="cm">// forEach — recorre sin devolver nada</span>
+videos.<span class="fn">forEach</span>(v => console.<span class="fn">log</span>(v.titulo));
+
+<span class="cm">// sort — ordena (modifica el array original)</span>
+videos.<span class="fn">sort</span>((a, b) => a.titulo.<span class="fn">localeCompare</span>(b.titulo));</pre>
+      <div class="tip"><strong>En tu dashboard</strong> usas <code>filter</code> para quitar las noticias ya leídas, <code>map</code> para generar el HTML de cada noticia, y <code>sort</code> para ordenar por fecha.</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Template literals — HTML dinámico</h3>
+      <p>La forma de construir HTML con variables dentro. Usan comillas invertidas ` ` en vez de comillas normales.</p>
+      <pre><span class="kw">const</span> titulo = <span class="str">"Mi noticia"</span>;
+<span class="kw">const</span> url = <span class="str">"https://ejemplo.com"</span>;
+
+<span class="cm">// Sin template literal (incómodo)</span>
+<span class="str">"&lt;a href='"</span> + url + <span class="str">"'&gt;"</span> + titulo + <span class="str">"&lt;/a&gt;"</span>
+
+<span class="cm">// Con template literal (mucho mejor)</span>
+<span class="str">`&lt;a href="${url}"&gt;${titulo}&lt;/a&gt;`</span>
+
+<span class="cm">// Multilínea</span>
+<span class="str">`&lt;div class="card"&gt;
+  &lt;h3&gt;${titulo}&lt;/h3&gt;
+  &lt;a href="${url}"&gt;Leer más&lt;/a&gt;
+&lt;/div&gt;`</span></pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> localStorage — guardar datos en el navegador</h3>
+      <pre><span class="cm">// Guardar (solo acepta strings)</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">'clave'</span>, <span class="str">'valor'</span>);
+
+<span class="cm">// Guardar un objeto (hay que convertirlo a JSON)</span>
+<span class="kw">const</span> config = { tema: <span class="str">"oscuro"</span>, nombre: <span class="str">"Carlos"</span> };
+localStorage.<span class="fn">setItem</span>(<span class="str">'config'</span>, JSON.<span class="fn">stringify</span>(config));
+
+<span class="cm">// Leer</span>
+<span class="kw">const</span> valor = localStorage.<span class="fn">getItem</span>(<span class="str">'clave'</span>);
+
+<span class="cm">// Leer un objeto</span>
+<span class="kw">const</span> config = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'config'</span>));
+
+<span class="cm">// Eliminar</span>
+localStorage.<span class="fn">removeItem</span>(<span class="str">'clave'</span>);</pre>
+      <div class="tip"><strong>En tu dashboard</strong> usas localStorage para guardar las noticias leídas, las tareas, la configuración y el wallpaper seleccionado. Los datos persisten aunque cierres el navegador.</div>
+    </div>
+  </div>
+
+  <!-- ===== DOM ===== -->
+  <div class="section" id="dom">
+    <div class="section-title">JavaScript — Manipular el HTML (DOM)</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Seleccionar elementos</h3>
+      <pre><span class="cm">// Por id — devuelve UN elemento</span>
+<span class="kw">const</span> topbar = document.<span class="fn">getElementById</span>(<span class="str">'topbar'</span>);
+
+<span class="cm">// Por selector CSS — devuelve el primero</span>
+<span class="kw">const</span> card = document.<span class="fn">querySelector</span>(<span class="str">'.card'</span>);
+<span class="kw">const</span> btn = document.<span class="fn">querySelector</span>(<span class="str">'#topbar button'</span>);
+
+<span class="cm">// Por selector CSS — devuelve TODOS</span>
+<span class="kw">const</span> cards = document.<span class="fn">querySelectorAll</span>(<span class="str">'.card'</span>);</pre>
+    </div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Modificar elementos</h3>
+      <pre><span class="kw">const</span> el = document.<span class="fn">getElementById</span>(<span class="str">'news-list'</span>);
+
+<span class="cm">// Cambiar el contenido HTML</span>
+el.innerHTML = <span class="str">'&lt;p&gt;Cargando...&lt;/p&gt;'</span>;
+
+<span class="cm">// Cambiar el texto (sin HTML)</span>
+el.textContent = <span class="str">'Cargando...'</span>;
+
+<span class="cm">// Cambiar estilos CSS directamente</span>
+el.style.opacity = <span class="str">'0.5'</span>;
+el.style.display = <span class="str">'none'</span>;     <span class="cm">// ocultar</span>
+el.style.display = <span class="str">'block'</span>;    <span class="cm">// mostrar</span>
+
+<span class="cm">// Añadir / quitar clases</span>
+el.classList.<span class="fn">add</span>(<span class="str">'active'</span>);
+el.classList.<span class="fn">remove</span>(<span class="str">'active'</span>);
+el.classList.<span class="fn">toggle</span>(<span class="str">'active'</span>);   <span class="cm">// añade si no está, quita si está</span>
+
+<span class="cm">// Eliminar un elemento</span>
+el.<span class="fn">remove</span>();</pre>
+      <div class="tip"><strong>En tu dashboard</strong> usas <code>innerHTML</code> para renderizar las noticias, <code>classList.add('open')</code> para abrir el panel de configuración, y <code>el.remove()</code> para eliminar noticias leídas.</div>
+    </div>
+  </div>
+
+  <!-- ===== EVENTOS ===== -->
+  <div class="section" id="eventos">
+    <div class="section-title">JavaScript — Eventos</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> Escuchar eventos</h3>
+      <pre><span class="cm">// En el HTML (simple, para botones)</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="str">"doSearch()"</span><span class="tag">&gt;</span>Buscar<span class="tag">&lt;/button&gt;</span>
+
+<span class="cm">// En JS (más flexible)</span>
+<span class="kw">const</span> btn = document.<span class="fn">getElementById</span>(<span class="str">'btn'</span>);
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+  <span class="fn">doSearch</span>();
+});
+
+<span class="cm">// Eventos más útiles</span>
+btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, handler);      <span class="cm">// clic</span>
+input.<span class="fn">addEventListener</span>(<span class="str">'keydown'</span>, (e) => {   <span class="cm">// tecla pulsada</span>
+  <span class="kw">if</span> (e.key === <span class="str">'Enter'</span>) <span class="fn">doSearch</span>();
+});
+window.<span class="fn">addEventListener</span>(<span class="str">'scroll'</span>, handler);  <span class="cm">// scroll</span>
+window.<span class="fn">addEventListener</span>(<span class="str">'load'</span>, handler);    <span class="cm">// página cargada</span></pre>
+      <div class="tip"><strong><code>event.stopPropagation()</code></strong> — evita que el clic se "propague" al elemento padre. Lo usaste para que el clic en una noticia no lo interceptara el wallpaper.</div>
+    </div>
+  </div>
+
+  <!-- ===== ASYNC ===== -->
+  <div class="section" id="async">
+    <div class="section-title">JavaScript — Async / Fetch</div>
+
+    <div class="card">
+      <h3><span class="tag-pill tag-js">JS</span> async/await — peticiones a internet</h3>
+      <p>Cuando pides datos a un servidor (RSS, API...) la respuesta no llega instantánea. <code>async/await</code> es la forma moderna de esperar sin bloquear la página.</p>
+      <pre><span class="cm">// async indica que la función hace operaciones asíncronas</span>
+<span class="kw">async function</span> <span class="fn">loadNews</span>() {
+
+  <span class="cm">// await pausa hasta que llega la respuesta</span>
+  <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'https://api.com/data'</span>);
+
+  <span class="cm">// convertir a JSON</span>
+  <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();
+
+  <span class="cm">// convertir a texto (para XML/RSS)</span>
+  <span class="kw">const</span> text = <span class="kw">await</span> response.<span class="fn">text</span>();
+
+  <span class="cm">// try/catch para manejar errores</span>
+  <span class="kw">try</span> {
+    <span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'...'</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> r.<span class="fn">json</span>();
+  } <span class="kw">catch</span>(e) {
+    console.<span class="fn">log</span>(<span class="str">'Error:'</span>, e.message);
+  }
+}</pre>
+    </div>
+  </div>
+
+  <!-- ===== TRUCOS ===== -->
+  <div class="section" id="trucos">
+    <div class="section-title">Trucos y patrones frecuentes</div>
+
+    <div class="card">
+      <h3>Patrones que usas en tu dashboard</h3>
+      <pre><span class="cm">// Valor por defecto si algo no existe</span>
+<span class="kw">const</span> leidos = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'leidos'</span>) || <span class="str">'[]'</span>);
+
+<span class="cm">// Operador ternario (if/else en una línea)</span>
+<span class="kw">const</span> saludo = hora &lt; <span class="num">13</span> ? <span class="str">'Buenos días'</span> : <span class="str">'Buenas tardes'</span>;
+
+<span class="cm">// Optional chaining — evita errores si algo es null</span>
+<span class="kw">const</span> titulo = item.<span class="fn">querySelector</span>(<span class="str">'title'</span>)?.<span class="prop">textContent</span> || <span class="str">''</span>;
+
+<span class="cm">// Spread — copiar/combinar objetos</span>
+<span class="kw">const</span> nuevo = { ...cfgDefecto, ...cfgGuardado };
+
+<span class="cm">// Math.min — limitar un valor</span>
+<span class="kw">const</span> progress = Math.<span class="fn">min</span>(scroll / altura, <span class="num">1</span>); <span class="cm">// nunca supera 1</span>
+
+<span class="cm">// btoa — convertir texto a base64 (para generar IDs)</span>
+<span class="kw">const</span> id = <span class="fn">btoa</span>(url).<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">10</span>);</pre>
+    </div>
+
+    <div class="card">
+      <h3>¿Cómo se aprende esto?</h3>
+      <p style="margin-bottom:12px">La mejor forma no es memorizar, sino <strong>tener referencias y practicar</strong>. Nadie recuerda todo de memoria — hasta los desarrolladores con años de experiencia consultan documentación constantemente.</p>
+      <table>
+        <tr><th>Recurso</th><th>Para qué</th></tr>
+        <tr><td>MDN Web Docs</td><td>La referencia oficial. Busca cualquier propiedad CSS o función JS. <code>mdn border-radius</code></td></tr>
+        <tr><td>CSS Tricks</td><td>Guías prácticas de CSS, especialmente Flexbox y Grid</td></tr>
+        <tr><td>javascript.info</td><td>El mejor tutorial de JS en español, gratuito y completo</td></tr>
+        <tr><td>DevTools (F12)</td><td>Tu mejor herramienta — inspecciona cualquier elemento, prueba CSS en vivo</td></tr>
+        <tr><td>Consola del navegador</td><td>Prueba cualquier línea de JS antes de añadirla al código</td></tr>
+      </table>
+      <div class="tip" style="margin-top:12px"><strong>El truco más útil:</strong> en DevTools puedes hacer clic en cualquier elemento de tu dashboard, ver exactamente qué CSS tiene, y modificarlo en tiempo real sin tocar el archivo. Cuando encuentres algo que te gusta, lo copias al código.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

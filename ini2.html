@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi Página de Inicio</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; color:#222; }
+    h1 { text-align:center; }
+    .contenedor { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items:start; }
+    .tarjeta { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li.video { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid #eee; }
+    li.video img { border-radius:6px; width:120px; height:auto; }
+    .video .titulo { font-size: 14px; }
+    .acciones { margin-left:auto; display:flex; gap:8px; }
+    .visto { opacity:0.45; text-decoration:line-through; }
+    .nota { color:#666; font-size:13px; margin-top:8px; }
+    a { color: inherit; text-decoration:none; }
+    button { cursor:pointer; padding:6px 8px; border-radius:6px; border:1px solid #ddd; background:#fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Mi Página de Inicio</h1>
+
+  <div class="contenedor">
+    <div class="tarjeta">
+      <h2>Noticias</h2>
+      <ul id="noticias"><li class="nota">Cargando...</li></ul>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Enlaces rápidos</h2>
+      <ul>
+        <li><a href="https://www.google.com" target="_blank">Google</a></li>
+        <li><a href="https://www.wikipedia.org" target="_blank">Wikipedia</a></li>
+        <li><a href="https://www.youtube.com" target="_blank">YouTube</a></li>
+      </ul>
+    </div>
+
+    <div class="tarjeta" style="grid-column: 1 / -1;">
+  <h2>Canal de Facu Díaz</h2>
+  <iframe width="560" height="315"
+    src="https://youtu.be/OPBw6fXi0e8?si=l1NppY5FBlfpeayE"
+    frameborder="0" allowfullscreen>
+  </iframe>
+</div>
+
+
+<!-- Últimos vídeos de Facu Díaz -->
+<div class="tarjeta" style="grid-column: 1 / -1;">
+  <h2>Canal de Facu Díaz</h2>
+  
+  <!-- Embed de la lista de "uploads" del canal -->
+  <iframe
+    width="800" height="450"
+    src="https://www.youtube-nocookie.com/embed/videoseries?list=UUsyx5gUoWJ5z2u8wkoR7Djw"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+
+  <p style="font-size: 12px; color: #555;">
+    Si no ves el reproductor, prueba abrir esta página desde <code>http://localhost</code>
+    en lugar de <code>file://</code>, o revisa que no tengas bloqueadores activos.
+  </p>
+</div>
+
+
+
+    <!-- Este bloque quedará en la siguiente fila si la pantalla es estrecha -->
+    <div class="tarjeta" style="grid-column: 1 / -1;">
+      <h2>Últimos vídeos - Facu Díaz</h2>
+      <p class="nota">Solo se muestran vídeos que no hayas marcado como "visto" en este navegador. (No sincroniza con YouTube.)</p>
+      <ul id="youtube"><li class="nota">Cargando...</li></ul>
+    </div>
+  </div>
+
+  <script>
+  // --- Noticias (usa rss2json pero con la URL codificada) ---
+  async function cargarNoticias() {
+    try {
+      const feed = "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada";
+      const url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Error cargando feed de noticias: " + res.status);
+      const data = await res.json();
+      const lista = document.getElementById("noticias");
+      lista.innerHTML = "";
+      (data.items || []).slice(0,5).forEach(n => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${n.link}" target="_blank">${n.title}</a>`;
+        lista.appendChild(li);
+      });
+      if ((data.items || []).length === 0) lista.innerHTML = "<li class='nota'>No hay noticias.</li>";
+    } catch (e) {
+      console.error(e);
+      document.getElementById("noticias").innerHTML = "<li class='nota'>Error cargando noticias (revisa la consola).</li>";
+    }
+  }
+
+  // --- YouTube via RSS + proxy para evitar CORS ---
+  async function cargarYouTube() {
+    const channelId = "UCsyx5gUoWJ5z2u8wkoR7Djw"; // canal @soyfacudiaz
+    const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+    const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(feedUrl);
+    const lista = document.getElementById("youtube");
+
+    // Cargar lista de vídeos marcados como vistos desde localStorage
+    let vistos = JSON.parse(localStorage.getItem("yt_vistos") || "[]");
+
+    function marcarVisto(videoId) {
+      if (!vistos.includes(videoId)) {
+        vistos.push(videoId);
+        localStorage.setItem("yt_vistos", JSON.stringify(vistos));
+      }
+    }
+
+    try {
+      lista.innerHTML = "<li class='nota'>Cargando vídeos...</li>";
+      const res = await fetch(proxy);
+      if (!res.ok) throw new Error("Error al obtener el feed: " + res.status);
+      const text = await res.text();
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(text, "application/xml");
+
+      const entries = xml.querySelectorAll("entry"); // Atom: <entry> por cada vídeo
+      lista.innerHTML = "";
+
+      if (!entries || entries.length === 0) {
+        lista.innerHTML = "<li class='nota'>No se han encontrado vídeos en el feed.</li>";
+        return;
+      }
+
+      // recorrer y mostrar (saltando los marcados como vistos)
+      Array.from(entries).slice(0, 10).forEach(entry => {
+        // título, enlace y videoId
+        const title = entry.querySelector("title")?.textContent || "Sin título";
+        const link = entry.querySelector("link")?.getAttribute("href") || "";
+        const videoIdEl = entry.getElementsByTagName("yt:videoId")[0];
+        const videoId = videoIdEl ? videoIdEl.textContent : (link.split("v=")[1] || "");
+
+        if (vistos.includes(videoId)) return; // ya visto -> no mostrar
+
+        const li = document.createElement("li");
+        li.className = "video";
+        // miniatura
+        const thumb = `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+
+        // estructura: imagen | enlace título | acciones
+        const a = document.createElement("a");
+        a.href = link;
+        a.target = "_blank";
+        a.className = "contenido";
+        a.style.display = "flex";
+        a.style.alignItems = "center";
+        a.style.gap = "12px";
+
+        const img = document.createElement("img");
+        img.src = thumb;
+        img.alt = title;
+
+        const span = document.createElement("span");
+        span.className = "titulo";
+        span.textContent = title;
+
+        a.appendChild(img);
+        a.appendChild(span);
+
+        // marcar como visto al hacer click (antes de abrir)
+        a.addEventListener("click", () => {
+          marcarVisto(videoId);
+          // dejar que se abra la nueva pestaña, pero en esta página ya no aparecerá en la próxima carga
+        });
+
+        // botón "Marcar como visto" sin abrir
+        const acciones = document.createElement("div");
+        acciones.className = "acciones";
+        const btnVisto = document.createElement("button");
+        btnVisto.textContent = "Marcar visto";
+        btnVisto.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          marcarVisto(videoId);
+          li.remove(); // quitar el elemento inmediatamente
+        });
+
+        acciones.appendChild(btnVisto);
+
+        li.appendChild(a);
+        li.appendChild(acciones);
+        lista.appendChild(li);
+      });
+
+      // Si no queda nada por mostrar
+      if (lista.children.length === 0) {
+        lista.innerHTML = "<li class='nota'>No hay vídeos nuevos (todos marcados como vistos).</li>";
+      }
+
+    } catch (err) {
+      console.error(err);
+      lista.innerHTML = "<li class='nota'>Error cargando vídeos (revisa la consola del navegador).</li>";
+    }
+  }
+
+  // Ejecutar cargas
+  cargarNoticias();
+  cargarYouTube();
+  </script>
+</body>
+</html>

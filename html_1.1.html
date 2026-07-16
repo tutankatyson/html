@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <style>
+            .tag{font-weight:bolder;} 
+        </style>
+    </head>
+
+
+    <body>
+        <div style="margin-top:50px">
+            <h3>HTML Etiquetas básicas</h3>
+            <p>Todo en HTML son etiquetas que abren y cierran. El contenido va entre medias.</p>
+            <pre>
+    <span class="tag">&lt;div&gt;</span>                        Contenedor genérico, para agrtupar contenidos           <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;p&gt;</span>                          Párrafo de texto                                        <span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>                         Título grande (h1 al h6)                                <span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;span&gt;</span>                       Texto inline, util para dar formatos                    <span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;a href="..."&gt;</span>               Enlace                                                  <span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;button&gt;</span>                     Botón clicable                                          <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;input&gt;</span>                      Campo de texto (no tiene cierre)
+    <span class="tag">&lt;img src="..."&gt;</span>              Imagen (no tiene cierre)
+    <span class="tag">&lt;section&gt;</span>                    Sección semántica                                       <span class="tag">&lt;/section&gt;</span>
+    <span class="tag">&lt;nav&gt;</span>                        Navegación                                              <span class="tag">&lt;/nav&gt;</span>
+    <span class="tag">&lt;pre&gt;</span>                        Para mantener el formato de espacios y saltos de lineas <span class="tag">&lt;/pre&gt;</span>
+            </pre>
+        </div>
+        <div>
+            <h3>ATRIBUTOS:</h3>
+            <p> Se colocan dentro de la etiqueta de apertura, la identifican y añaden estilos o funciones</p>
+            <pre>
+    <span class="tag">&lt;div id="my_div_id"&gt;</span>                 id, para identificador unico
+    <span class="tag">&lt;div class="my_div_class"&gt;</span>           class para identificadores de clase que afectan a varios contenedores
+    <span class="tag">&lt;button onclick="my_function()"&gt;</span>     onclick llama a una funciona al pulsar el boton
+    <span class="tag">&lt;a href="my_link" target="_blank"&gt;</span>   link que se abre en una pestaña nueva                 
+    <span class="tag">&lt;input placeholder="my_sugest_txt"&gt;</span>  Texto suerido en un campo de entrada de texto
+            </pre>
+        </div>
+
+                <!-- Ejemplos prácticos -->
+
+        <div>
+            <h3>Ejemplos prácticos:</h3>
+
+                <!-- Barra de navegacion -->
+
+            <h4>Añadir una barra de navegacion y links con &lt;a href y target>:</h4>
+            <p>Este fragmento de código añade una barra de navegacion con 3 links, el primero<br>
+            te lleva a la pagina anterior "hatml_1.0.html", el segundo no lleva a ningun lado<br>
+            y el tercero te lleva a la pagina siguiente "html_1.2.html"</p>
+            <pre>
+            &lt;nav>
+                &lt;a href="html_1.0.html">     Anterior            &lt;/a>
+                &lt;a href="" target="_blank">  Nueva pestaña       &lt;/a>
+                &lt;a href="html_1.2.html">     Siguiente           &lt;/a>
+            &lt;/nav>
+            </pre>
+            <nav>
+                <a href="html_1.0.html">Anterior</a>
+                <a href="" target="_blank">Nueva pestaña</a>
+                <a href="html_1.2.html">Siguiente</a>
+            </nav>
+        </div>
+
+            <!-- Formato a frases o palabras usando &lt;span> -->
+        
+        <div>
+            <h4>Formato a frases o palabras usando &lt;span></h4>
+            <p class="parrafo">
+                Este parrafo completo está en un conenedor "p" de la clase "parrafo"<br>
+                y además dentro de el los nombres de los personajes están dentro de un span de clase "pepe" y "jose"<br>
+                <span class="literal">Hola &lt;span class="pepe">Don Pepito&lt;/span>, hola &lt;span class="jose">Don José&lt;/span></span><br>
+                Hola <span class="pepe">Don Pepito</span>, hola <span class="jose">Don José</span><br>
+                abajo podemos cambiar los estilos css de las clases para dar formato diferenciado a los nombres.<br>
+            </p>
+            <pre>
+                Fragmento de codigo CSS que da estilo a las clases "parrafo", "jose" y "pepe"
+    <style
+      contenteditable 
+      style="display: block"
+      >
+        .parrafo{
+          background-color: rgb(177, 120, 45);
+          color: #060677;
+          font-size: 20px;
+        }
+        .pepe{
+          color: aqua;
+          background-color: black;
+        }
+        .jose{
+            font-weight: bold;
+            font-size: 30px;
+            color: bisque;
+        }
+        .literal{
+            background-color: azure; color: black; font-size: 18px; justify-content: center;
+        }
+    </style>
+            </pre>
+        </div>
+<a href="html_1.2.html">Siguiente</a>
+
+
+
+
+    </body>
+</html>
+
+
